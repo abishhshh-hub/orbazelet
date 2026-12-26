@@ -1,0 +1,41 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Loading Orbazelet</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#1b1622;font-family:"Segoe UI",Arial,sans-serif;color:#fff8ea}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.p{position:fixed;text-shadow:0 1px 8px #0009;pointer-events:none}
+#place{right:36px;bottom:32px}#place b{display:block;font-size:30px;font-weight:600}#place span{font-size:17px;opacity:.9}
+#map{left:32px;top:28px;width:150px;height:150px;border-radius:50%;background:#14242bcc;box-shadow:0 2px 18px #0006}
+#keys{left:36px;bottom:34px;font-size:16px;background:#14242bcc;padding:10px 16px;border-radius:10px}
+#btns{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);display:flex;gap:10px}#btns button{white-space:nowrap;font:600 16px "Segoe UI",Arial;color:#fff8ea;background:#14242bdd;border:1px solid #fff5;border-radius:10px;padding:10px 18px;cursor:pointer}#btns button:focus-visible{outline:3px solid #ffb35c}
+#end{left:50%;top:18%;transform:translateX(-50%);font-size:20px;background:#14242bdd;padding:12px 22px;border-radius:10px;opacity:0;transition:opacity .3s}#end.on{opacity:1}
+#load{position:fixed;inset:0;display:grid;place-content:center;font-size:22px;background:#1b1622;text-align:center;padding:24px}
+@media(max-width:760px){#keys{display:none}#map{width:96px;height:96px;left:16px;top:16px}#place{right:18px;bottom:22px}#place b{font-size:21px}#place span{font-size:14px}#btns{left:18px;transform:none;bottom:22px;flex-direction:column-reverse}#btns button{font-size:14px}}
+#hunt{left:50%;top:28px;transform:translateX(-50%);width:min(560px,calc(100vw - 420px));text-align:center;opacity:0;transition:opacity .25s}#hunt.on{opacity:1}
+#msg{display:inline-block;font-size:20px;font-weight:600;line-height:1.35;background:#14242be6;border-radius:10px;padding:11px 20px}#msg.warn,#msg.bad{background:#8f1f12f2}#msg.good{background:#0f5a55f2}
+#seen{margin:10px auto 0;width:240px;height:12px;border-radius:6px;background:#14242be6;overflow:hidden;opacity:0;transition:opacity .2s}#seen.on{opacity:1}#seenBar{height:100%;background:#ff5a2c;transform:scaleX(0);transform-origin:left}
+#lives{right:36px;top:32px;font-size:20px;font-weight:600;background:#14242bcc;border-radius:10px;padding:8px 14px}
+#over{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;background:#150a10d9;padding:24px}#over h1{margin:0;font-size:44px}#over p{margin:0;font-size:20px}#over button{font:600 20px "Segoe UI",Arial;color:#1b1010;background:#ffb35c;border:0;border-radius:10px;padding:13px 30px;cursor:pointer}#over button:focus-visible{outline:3px solid #fff}[hidden]{display:none!important}
+@media(max-width:1200px){#hunt{top:150px;width:calc(100vw - 32px)}#msg{font-size:16px}}@media(max-width:760px){#hunt{top:122px}#lives{right:16px;top:16px;font-size:16px}#over h1{font-size:34px}}
+@media(max-width:1440px) and (min-width:761px){#keys{bottom:88px}}
+#task{right:36px;top:88px;font-size:16px;line-height:1.6;background:#14242bcc;border-radius:10px;padding:10px 16px}#task b{font-size:17px}#task .off{opacity:.6}#task .done{opacity:.75}#task .on{color:#ffe08a}#task .cur{font-weight:600}
+#tip{left:50%;top:150px;transform:translateX(-50%);width:max-content;max-width:min(620px,calc(100vw - 32px));box-sizing:border-box;text-align:center;font-size:19px;font-weight:600;background:#5a3d08f2;padding:11px 20px;border-radius:10px;opacity:0;transition:opacity .3s}#tip.on{opacity:1}
+#act{position:fixed;left:50%;bottom:98px;transform:translateX(-50%);overflow:hidden;white-space:nowrap;font:600 19px "Segoe UI",Arial;color:#1b1010;background:#ffd23f;border:0;border-radius:10px;padding:13px 26px;cursor:pointer}#act:disabled{background:#14242be6;color:#fff8ea}#actBar{position:absolute;inset:auto 0 0 0;height:7px;background:#b3261a;transform:scaleX(0);transform-origin:left}#act:focus-visible{outline:3px solid #fff}
+@media(max-width:1250px){#act{bottom:150px}}.cine .p,.cine #btns,.cine #act{visibility:hidden}
+@media(max-width:1200px){#task{top:80px;padding:6px 12px}#task b,#task div:not(.cur){display:none}#task b:only-child{display:block}}@media(max-width:760px){#task{right:16px;top:62px;font-size:14px}#act{left:auto;right:18px;bottom:96px;transform:none;font-size:16px;padding:12px 18px}#tip{top:auto;bottom:262px;font-size:16px}}
+@media(max-height:560px){#map{width:96px;height:96px;left:16px;top:16px}#keys,#place span{display:none}#place{bottom:84px}#place b{font-size:19px}#hunt{top:118px}#tip{top:auto;bottom:150px;font-size:16px;padding:8px 14px}#act{bottom:88px;padding:10px 20px}}
+#place{text-align:right}#hunt{max-width:480px}#tip{top:250px}
+@media(max-width:1200px) and (min-width:761px) and (min-height:561px){#place{bottom:92px}#hunt{max-width:none}}
+@media(max-width:760px){#hunt{max-width:none}#tip{top:auto}#task{max-width:calc(100vw - 144px);box-sizing:border-box;font-size:13px;line-height:1.35;padding:5px 10px}#place{max-width:calc(100vw - 176px)}}
+@media(max-height:560px){#tip{top:auto}}
+</style></head><body><canvas id="c"></canvas>
+<canvas id="map" class="p" width="300" height="300"></canvas>
+<div id="place" class="p"><b>Peddlers’ Street</b><span>Second ring · the ember hour</span></div>
+<div id="keys" class="p">Arrows: walk · Shift: run · Mouse: look · C: crouch · E: use</div>
+<div id="end" class="p" role="status">The street is blocked here. The rest of the city is not built yet.</div>
+<div id="task" class="p"></div><div id="tip" class="p" role="status"></div><button id="act" type="button" hidden><span></span><i id="actBar"></i></button><div id="lives" class="p" hidden></div><div id="hunt" class="p"><div id="msg" role="status"></div><div id="seen"><div id="seenBar"></div></div></div>
+<div id="btns"><button id="duck" type="button" aria-pressed="false">Crouch</button><button id="rain" type="button">Rain: off</button><button id="sound" type="button">Sound: on</button><button id="risk" type="button" aria-pressed="true">Danger: on</button></div>
+<div id="over" role="dialog" aria-labelledby="overT" hidden><h1 id="overT">The giant got you</h1><p id="overN"></p><button id="again" type="button">Try again</button><button id="stay" type="button" hidden>Keep walking</button></div>
+<div id="load">Loading Orbazelet…</div>
+<script>addEventListener("error",function(e){var l=document.getElementById("load");if(l)l.textContent="Loading failed: "+(e.message||"missing file");document.title="ERR "+e.message+" @"+e.lineno+":"+e.colno},true);addEventListener("unhandledrejection",function(e){document.title="REJ "+e.reason})</script>
+<!--APP--><script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script>
+<script type="module" src="street.js"></script><!--/APP--></body></html>

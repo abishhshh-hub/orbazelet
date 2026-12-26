@@ -1,0 +1,4 @@
+node_modules/
+# early look studies, kept only on the author's computer
+previews/*
+!previews/street/
