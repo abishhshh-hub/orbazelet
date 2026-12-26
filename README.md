@@ -6,7 +6,9 @@ A dark, anime-style 3D walk through an original walled city that giants look int
 
 ## Play
 
-Download `orbazelet-street.html` and open it with a double click. It is one file and needs no installation.
+**[Play in the browser](https://abishhshh-hub.github.io/orbazelet/)**, with no download and no account.
+
+To play offline, download `orbazelet-street.html` and open it with a double click.
 
 - **Task:** collect a bowstring, an iron bolt and fire from three streets, load the great crossbow at the Gate Street crossing, and fire while the giant leans over the wall.
 - **When the giant attacks:** run to a turquoise marker and stay out of the light.
